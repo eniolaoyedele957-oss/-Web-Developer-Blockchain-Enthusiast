@@ -1,0 +1,1423 @@
+
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$BOTDOG</title>
+  <link rel="stylesheet" href="css/all.min.css">
+
+  <link rel="stylesheet" href="css/all.min.css">
+<link href="css/aos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+    :root {
+      --brown: #8B4513;
+      --brown-dark: #5C3317;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      background-color: var(--white);
+      color: var(--brown);
+    }
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* background-color: var(--white); */
+     /* background-color: rgba(139, 69, 19, 0.6);  */
+  background-color: #B44A32;
+  padding: 24px 64px;
+  /* box-shadow: 0 2px 5px rgba(0,0,0,0.05); */
+}
+
+.navbar-logo img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 40px;
+  font-weight: 700;
+  font-size: 20px;
+
+  margin-left: auto;
+}
+
+.navbar-links a {
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.navbar-links a:hover {
+  color: var(--brown-dark);
+}
+
+/* Hide the toggle by default */
+.navbar-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;       
+    flex-direction: column;
+    gap: 20px;
+    background-color: #B44A32;
+    /* background-color: var(--white); */
+    position: absolute;
+    top: 80px;
+    right: 24px;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-weight: 700;
+    font-size: 18px;
+    z-index: 1001;
+  }
+
+  .navbar-links.active {
+    display: flex;      /* show nav links when active */
+  }
+
+  .navbar-toggle {
+    display: block;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+  }
+}
+
+
+    .hero {
+      background-image: url('images/image%20logo.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      color: var(--white);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      /* background-color: #fff; */
+      background-color: rgba(139, 69, 19, 0.6); 
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 64px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+      max-width: 600px;
+      color: var(--white);
+       animation: slideIn 1s ease forwards;
+      opacity: 0;
+      
+    }
+  
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+    .hero-text h1 {
+      font-size: 38px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .contract-address {
+      font-family: monospace;
+      font-size: 16px;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 6px;
+      word-break: break-all;
+      margin-bottom: 20px;
+    }
+
+    .copy-button {
+      background-color: var(--white);
+      color: var(--brown);
+      font-weight: bold;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      
+    }
+
+    .copy-button:hover {
+      background-color: #f0e7e2;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 300px;
+      margin-top: 40px;
+    }
+
+
+    @keyframes dropAndFade {
+  0% {
+    transform: translateY(-100px) scale(1.1);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(10px) scale(0.98);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translateY(-5px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.1);
+    opacity: 0.2;
+  }
+}
+
+.hero-image img {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--white);
+  animation: dropAndFade 3s ease-in-out infinite;
+}
+
+
+.what-section:hover .what-content {
+  transform: translateX(0);
+  opacity: 1;
+}
+.what-content.visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+    .what-section {
+ background-image: url(images/what_is.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  position: relative;
+  text-align: center;
+  padding: 80px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+
+.what-content {
+  padding: 40px;
+  border-radius: 12px;
+  max-width: 900px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  
+  transform: translateX(100px);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.what-content h2 {
+  font-weight: bolder;
+  font-size: 46px;
+  margin-bottom: 20px;
+  color: black;
+  font-family: 'Anton', sans-serif;
+}
+
+.what-content p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .what-section {
+    padding: 60px 24px;
+  }
+
+  .what-content {
+    padding: 24px;
+  }
+
+  .what-content h2 {
+    font-size: 28px;
+  }
+
+  .what-content p {
+    font-size: 16px;
+  }
+}
+
+.about-section {
+  background-image: url('images/botdog_six.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: var(--white);
+  min-height: 100vh;
+  padding: 80px 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(139, 69, 19, 0.6); 
+  z-index: 0;
+}
+
+.about-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 60px; 
+}
+
+
+.about-heading {
+  background-color: white;
+  color: var(--brown);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 42px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  margin-bottom: 40px;
+  width: 100%;
+  text-align: center;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+   animation: imageDrop 4s ease-in-out infinite;
+}
+
+.about-image {
+  flex: 1 1 500px;
+  max-width: 450px;
+  display: flex;  
+  justify-content: center; 
+}
+
+
+.about-text {
+  flex: 1 1 400px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--white);
+}
+
+.about-text p {
+  margin-bottom: 20px;
+   animation: textJump 3s ease-in-out infinite;
+}
+
+
+@keyframes textJump {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+@keyframes imageDrop {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  }
+  50% {
+    transform: translateY(15px);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.7);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .about-heading {
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+
+  .about-image, 
+  .about-text {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-image img {
+    max-width: 650px;
+  }
+}
+@media (min-width: 1024px) {
+  .about-content {
+    gap: 80px;
+  }
+}
+
+
+
+
+.roadmap-section {
+  /* background-image: url('bac_roadmap.png'); */
+  background-color:#B44A32;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 60px 20px;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  color: white;
+  
+}
+
+.roadmap-logo {
+  max-width: 180px;
+  height: auto;
+  display: block;
+  margin: 0 auto 40px;
+}
+
+.roadmap-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+.voyage {
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  color: white;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.voyage h3 {
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+}
+
+.voyage ul {
+  padding-left: 20px;
+}
+
+.voyage ul li {
+  margin-bottom: 10px;
+  list-style-type: disc;
+  font-size: 1rem;
+}
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+@keyframes dropDownLoop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+.voyage.animate-drop {
+  animation: dropDownLoop 3s ease-in-out infinite;
+}
+
+
+.roadmap-section {
+  animation: slideInFromLeft 1s ease forwards;
+  /* margin-top: 60px; */
+}
+
+@media (max-width: 768px) {
+  .roadmap-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 5px;
+  }
+
+  .voyage {
+    padding: 15px;
+    font-size: 0.95rem;
+  }
+
+  .voyage h3 {
+    font-size: 1.2rem;
+  }
+
+  .voyage ul li {
+    font-size: 0.95rem;
+  }
+}
+
+ .how-to-buy-section {
+    background-color:#B44A32;
+    padding: 60px 20px;
+    color: white;
+  }
+
+
+  .how-to-buy-section h2 {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: black;
+    margin-bottom: 50px;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+ 
+  .how-to-buy-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    font-weight: 900;
+    color: white;
+  }
+
+
+  .how-to-buy-content p {
+    margin-bottom: 40px;
+  }
+
+ 
+  .how-to-buy-content strong {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+
+  @media (max-width: 600px) {
+    .how-to-buy-section {
+      padding: 40px 15px;
+    }
+
+    .how-to-buy-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+    }
+
+    .how-to-buy-content {
+      font-size: 1.2rem;
+      max-width: 100%;
+    }
+
+    .how-to-buy-content strong {
+      font-size: 1.8rem;
+    }
+  }
+
+.chart-section {
+   background-color: #B44A32;
+  /* background-color: #fff;  */
+  padding: 40px 10px 60px; 
+ 
+  
+}
+
+.chart-heading {
+  font-size: 3.5rem;   
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+  color: black;
+  /* color: var(--brown);  */
+  font-family: 'Orbitron', sans-serif; 
+}
+
+
+.chart-container {
+  width: 98%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  /* background-color: #fefefe; */  
+  box-sizing: border-box;
+}
+
+
+#dexscreener-embed iframe {
+  width: 100%;
+  height: 700px;
+  border: none;
+  display: block;
+  max-width: 100%;
+  min-height: 400px;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+ 
+    transform: scale(1);
+  }
+  50% {
+   
+    transform: scale(1.05);
+  }
+}
+
+@keyframes chartFrameFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.2);
+  }
+}
+
+.animate-chart-heading {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.animate-chart-frame iframe {
+  animation: chartFrameFloat 4s infinite ease-in-out;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.animate-chart-frame iframe:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+
+@media (max-width: 768px) {
+  .chart-heading {
+    font-size: 2.5rem; 
+  }
+  #dexscreener-embed iframe {
+    height: 400px; 
+  }
+  .chart-container {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-heading {
+    font-size: 2rem; 
+  }
+  #dexscreener-embed iframe {
+    height: 300px; 
+  }
+  .chart-container {
+    padding: 6px;
+  }
+}
+
+
+
+.tokenomics-section {
+  background-color: #1a1a2e;
+  padding: 20px 10px;
+  text-align: center;
+  contain: content;
+}
+
+.tokenomics-heading {
+  font-size: 3.5rem;
+  color: #fff;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.tokenomics-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.tokenomics-image {
+  width: 100%;
+  max-width: 500px;
+  padding-left: 10px;
+}
+
+.tokenomics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 700px;
+}
+
+.tokenomics-item {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 8px solid #fff;
+  border-radius: 10px;
+  padding: 15px 15px 8px;
+  margin: 10px;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  min-height: 150px;
+}
+
+.tokenomics-title {
+  font-size: 2.2rem;
+  color: #8b4513;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.tokenomics-item p {
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0; 
+}
+
+@media (max-width: 768px) {
+  .tokenomics-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .tokenomics-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    max-width: 100%;
+  }
+
+  .tokenomics-heading {
+    font-size: 2.5rem;
+  }
+
+  .tokenomics-image {
+    max-width: 400px;
+    padding-left: 0;
+    margin: 0 auto;
+  }
+
+  .tokenomics-item {
+    max-width: 100%;
+    padding: 12px 12px 6px;
+    border: 6px solid #fff;
+    margin: 8px 0;
+    min-height: 120px;
+  }
+
+  .tokenomics-title {
+    font-size: 1.8rem;
+  }
+
+  .tokenomics-item p {
+    font-size: 1.5rem;
+  }
+}
+
+
+.botdog-carousel-section {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: var(--white);
+  overflow: hidden;
+}
+
+.botdog-heading {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--brown);
+  margin-bottom: 50px;
+  font-family: 'Orbitron', sans-serif;
+  }
+
+.carousel-container {
+  overflow: hidden;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: scrollCarousel 40s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+  animation-duration: var(--anim-duration, 40s);
+  transition: animation-duration 0.5s ease;
+}
+
+.carousel-image {
+  width: 200px; 
+  height: 130px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-right: 25px;
+  box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.carousel-image:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+
+
+@keyframes scrollCarousel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+@media (max-width: 900px) {
+  .carousel-image {
+    width: 150px;
+    height: 100px;
+    margin-right: 15px;
+  }
+  .botdog-heading {
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .carousel-image {
+    width: 120px;
+    height: 80px;
+    margin-right: 10px;
+  }
+  .botdog-heading {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+}
+
+.socials-section {
+  padding: 40px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.socials-heading {
+  font-size: 32px;
+  font-weight: bold;
+  color: #8B4513;
+  margin-bottom: 24px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.social-link {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+.social-link:hover {
+  transform: scale(1.2);
+}
+
+.social-icon,
+.social-fa-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.social-fa-icon {
+  font-size: 36px;
+}
+
+.telegram-icon {
+  color: #0088cc;
+}
+
+.x-icon {
+  color: #000000; 
+}
+
+
+.footer-section {
+  background-color: #8B4513;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 16px;
+}
+
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px 24px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .hero-text h1 {
+    font-size: 24px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .copy-button {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .contract-address {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .hero-image {
+    margin-top: 30px;
+  }
+
+  .hero-image img {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+    @media (max-width: 768px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 24px;
+      }
+
+      .hero-text h1 {
+        font-size: 30px;
+      }
+
+      .hero-image {
+        margin-top: 30px;
+      }
+    }
+
+
+
+
+    @media (min-width: 1024px) {
+  .hero-image img {
+    width: 380px;
+    height: 380px;
+  }
+
+ 
+  
+}
+.separator{
+  width: 0;
+  height: 0;
+  border-right: 100vw solid transparent;
+  border-bottom: 13.8vw solid black;
+  margin-top: -13.4vw;
+}
+  </style>
+</head>
+<body>
+ 
+<nav class="navbar">
+  <div class="navbar-logo">
+    <img src="images/botdog%20logo.jpg" alt="$BOTDOG Logo">
+  </div>
+
+  <div class="navbar-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#what-is-botdog">What is Botdog</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#links">Links</a>
+  </div>
+   <div class="navbar-toggle" id="navToggle">☰</div>
+</nav>
+
+  
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>🚀 Welcome to the BOTDOG fam! 🐶🌭</h1>
+        <p>
+          We’re bridging web3 and real-world utility through memes, hotdogs, and decentralized ownership.
+        </p>
+        <p>
+          Powered by the Cliza System, $BOTDOG fuels Based Hotdogs' global takeover — with profits boosting buybacks, burns, and the community.
+        </p>
+        <p>
+          Let’s build, eat, and meme together! 🔥
+        </p>
+        <div class="contract-address">0x37d6080ca82E42Db3cF94A6fD07416cDd419A4A4</div>
+        <button class="copy-button" onclick="copyAddress(this)" data-label="COPY CONTRACT ADDRESS">COPY CONTRACT ADDRESS</button>
+
+     
+      </div>
+      <div class="hero-image">
+        <img src="images/botdog%20logo.jpg" alt="BOTDOG Logo">
+      </div>
+    </div>
+  </section>
+  <div class="separator"> </div>
+<section class="what-section" id="what-is-botdog">
+  <div class="what-content">
+    <h2>WHAT IS BOTDOG</h2>
+    <p>
+      BOTDOG is a utility meme coin created to bridge the gap between web3 communities and real-world utility. Built on top of the Cliza System, $BOTDOG reallocates 80% of creator rewards to fund the global expansion of “Based Hotdogs” — a next-gen hotdog franchise brand focused on premium, creative glizzy where 5% of all profits will be put into the chart for buybacks and burns. The remaining 20% supports ongoing development, marketing, art, and community initiatives. $BOTDOG is more than a coin — it’s a movement powered by memes, food, and decentralized ownership.
+    </p>
+  </div>
+</section>
+
+<div class="separator"> </div>
+<section class="about-section"> 
+  <div class="about-overlay">
+    <div class="about-content">
+      <h2 class="about-heading">ABOUT THE PROJECT</h2>
+      <div class="about-inner">
+        <div class="about-image">
+          <img src="images/about_image.jpg" alt="About Image">
+        </div>
+        <div class="about-text">
+          <p>
+            At the heart of the project is the Cliza System, a real-world utility engine designed to power Based Hotdogs, a decentralized brand blending Web3 culture with tangible products. Every hotdog sold in the real world directly contributes to the ecosystem: profits go toward $BOTDOG buybacks, burns, and community rewards.
+          </p>
+          <p>
+            Our mission? To show that meme culture and real business can thrive together — with transparency, fun, and community at the center.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="separator"> </div>
+
+<section class="roadmap-section" id="roadmap">
+    <h2 style="color: black;" class="tokenomics-heading" data-aos="fade-up">ROADMAP</h2>
+  <!-- <img src="roadmap_logo.jpg" alt="Roadmap Logo" class="roadmap-logo"> -->
+
+  <div class="roadmap-container">
+    <div class="voyage">
+      <h3> Q2 2025</h3>
+      <ul>
+        <li>Token launch</li>
+        <li>Airdrops</li>
+        <li>Initial Cliza reward integration</li>
+        <li>Influencer and project collaboration on future menu items</li>
+      </ul>
+    </div>
+    <div class="voyage">
+      <h3>Q3 2025</h3>
+      <ul>
+        <li>First Based Hotdogs ghost kitchens live</li>
+        <li>Staking platform launch</li>
+        <li>Discount for token holders</li>
+      </ul>
+    </div>
+    <div class="voyage">
+      <h3> Q4 2025</h3>
+      <ul>
+        <li>Expansion to multiple cities</li>
+        <li>Global meme campaign</li>
+        <li>March and food collabs</li>
+      </ul>
+    </div>
+    <div class="voyage">
+      <h3> Q5 2025</h3>
+      <ul>
+        <li>Events and catering web 3 events</li>
+        <li>Full-scale restaurant launches</li>
+        <li>Global meme-food domination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="separator"> </div>
+<section class="how-to-buy-section">
+  <h2>HOW TO BUY $BOTDOG</h2>
+
+  <div class="how-to-buy-content">
+    <p>
+      <strong>1. CREATE A WALLET</strong>
+      Download MetaMask or another Base-compatible wallet from the App Store, Google Play Store, or browser extension. Ensure you are connected to the Base network.
+    </p>
+
+    <p>
+      <strong>2. GET SOME ETH</strong>
+      Purchase ETH from a centralized exchange like Coinbase, Binance, or Kraken. Transfer it to your Base wallet. Then bridge ETH to Base.
+    </p>
+
+    <p>
+      <strong>3. GO TO UNISWAP</strong>
+      Visit Uniswap and connect your wallet. Make sure you’re on the Base network. Paste the $BOTDOG contract address and import the token.
+    </p>
+
+    <p>
+      <strong>4. SWAP</strong>
+      Swap your bridged ETH for $BOTDOG. Confirm the transaction in your wallet. Done!
+    </p>
+  </div>
+</section>
+
+<section class="chart-section">
+  <div class="chart-container animate-chart-container" data-aos="zoom-in" data-aos-duration="1500">
+    <h2 class="chart-heading animate-chart-heading" data-aos="flip-left" data-aos-duration="1200">
+      DEXSCREENER CHART
+    </h2>
+    <div id="dexscreener-embed" class="animate-chart-frame" data-aos="fade-up" data-aos-duration="1800">
+      <iframe src="https://dexscreener.com/base/0x01cA7F2965D8ecd72a6bab91ad4D07a77B9C7428?embed=1&loadChartSettings=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="tokenomics-section" id="tokenomics">
+  <h2 class="tokenomics-heading" data-aos="fade-up">TOKENOMICS</h2>
+  <div class="tokenomics-content">
+    <img src="images/tokenmoics-sec.jpg" alt="Tokenomics Illustration" class="tokenomics-image" data-aos="zoom-in-up" data-aos-delay="200">
+    <div class="tokenomics-grid">
+      <div class="tokenomics-item" data-aos="flip-left" data-aos-delay="300">
+        <h3 class="tokenomics-title">Token supply</h3>
+        <p>1,000,000,000</p>
+      </div>
+      <div class="tokenomics-item" data-aos="flip-right" data-aos-delay="400">
+        <h3 class="tokenomics-title">Burnt supply</h3>
+        <p>1%</p>
+      </div>
+      <div class="tokenomics-item" data-aos="zoom-in-left" data-aos-delay="500">
+        <h3 class="tokenomics-title">AUDITED</h3>
+        <p>CLIZA AI</p>
+      </div>
+      <div class="tokenomics-item" data-aos="zoom-in-right" data-aos-delay="600">
+        <h3 class="tokenomics-title">Ecosystem</h3>
+        <p>Base Chain</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="botdog-carousel-section">
+  <h2 class="botdog-heading">$BOTDOG</h2>
+  <div class="carousel-container">
+    <div class="carousel-track" id="carouselTrack">
+      <img src="images/slide-one.jpg" alt="Slide One" class="carousel-image">
+      <img src="images/slide-two.jpg" alt="Slide Two" class="carousel-image">
+      <img src="images/slide-three.jpg" alt="Slide Three" class="carousel-image">
+      <img src="images/slide-four.jpg" alt="Slide Four" class="carousel-image">
+      <img src="images/slide-five.jpg" alt="Slide Five" class="carousel-image">
+      <img src="images/slide-six.jpg" alt="Slide Six" class="carousel-image">
+      <img src="images/slide-seven.jpg" alt="Slide Seven" class="carousel-image">
+      <img src="images/slide-eight.jpg" alt="Slide Eight" class="carousel-image">
+      <img src="images/slide-ten.jpg" alt="Slide Ten" class="carousel-image">
+      <img src="images/slide-eleven.jpg" alt="Slide Eleven" class="carousel-image">
+      <img src="images/slide-twelve.jpg" alt="Slide Twelve" class="carousel-image">
+      <img src="images/slide-thirteen.jpg" alt="Slide Thirteen" class="carousel-image">
+      <img src="images/slide-fourteen.jpg" alt="Slide Fourteen" class="carousel-image">
+      <img src="images/slide-fifteen.jpg" alt="Slide Fifteen" class="carousel-image">
+
+      <!-- Duplicate images for infinite scroll -->
+      <img src="images/slide-one.jpg" alt="Slide One" class="carousel-image">
+      <img src="images/slide-two.jpg" alt="Slide Two" class="carousel-image">
+      <img src="images/slide-three.jpg" alt="Slide Three" class="carousel-image">
+      <img src="images/slide-four.jpg" alt="Slide Four" class="carousel-image">
+      <img src="images/slide-five.jpg" alt="Slide Five" class="carousel-image">
+      <img src="images/slide-six.jpg" alt="Slide Six" class="carousel-image">
+      <img src="images/slide-seven.jpg" alt="Slide Seven" class="carousel-image">
+      <img src="images/slide-eight.jpg" alt="Slide Eight" class="carousel-image">
+      <img src="images/slide-ten.jpg" alt="Slide Ten" class="carousel-image">
+      <img src="images/slide-eleven.jpg" alt="Slide Eleven" class="carousel-image">
+      <img src="images/slide-twelve.jpg" alt="Slide Twelve" class="carousel-image">
+      <img src="images/slide-thirteen.jpg" alt="Slide Thirteen" class="carousel-image">
+      <img src="images/slide-fourteen.jpg" alt="Slide Fourteen" class="carousel-image">
+      <img src="images/slide-fifteen.jpg" alt="Slide Fifteen" class="carousel-image">
+    </div>
+  </div>
+</section>
+<section class="socials-section" id="links">
+  <h2 class="socials-heading">SOCIALS</h2>
+  <div class="social-icons">
+
+    <!-- Telegram -->
+    <a href="https://t.me/BotdogOnBase" target="_blank" class="social-link" aria-label="Telegram">
+      <i class="fab fa-telegram-plane social-fa-icon telegram-icon"></i>
+    </a>
+
+    <!-- X (Twitter) -->
+    <a href="https://x.com/botdogonbase?s=21" target="_blank" class="social-link" aria-label="X">
+      <i class="fab fa-x-twitter social-fa-icon x-icon"></i>
+    </a>
+
+    <!-- Dexscreener -->
+    <a href="https://dexscreener.com/base/0x01cA7F2965D8ecd72a6bab91ad4D07a77B9C7428" target="_blank" class="social-link" aria-label="Dexscreener">
+      <img src="images/DExscreener-social.jpg" alt="Dexscreener" class="social-icon">
+    </a>
+
+    <!-- Dextools -->
+    <a href="https://www.dextools.io/app/en/base/pair-explorer/0x37d6080ca82e42db3cf94a6fd07416cdd419a4a4" target="_blank" class="social-link" aria-label="Dextools">
+      <img src="images/DEXTOOLS.jpg" alt="Dextools" class="social-icon">
+    </a>
+
+    <!-- Coinbase -->
+    <a href="https://www.coinbase.com/en-ca/price/base-based-hotdogs-a4a4" target="_blank" class="social-link" aria-label="Coinbase">
+      <img src="https://avatars.githubusercontent.com/u/18060234?s=200&v=4" alt="Coinbase" class="social-icon">
+    </a>
+
+    <!-- Forbes -->
+    <a href="https://www.forbes.com/digital-assets/assets/based-hotdog-botdog/" target="_blank" class="social-link" aria-label="Forbes">
+      <img src="images/FORBES.jpg" alt="Forbes" class="social-icon">
+    </a>
+
+  </div>
+</section>
+<footer class="footer-section">
+  <p>© 2025 WITMAN. All rights reserved.</p>
+</footer>
+
+
+
+<script src="js/aos.js"></script>
+  <script>
+
+
+
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+
+  if (navLinks.classList.contains('active')) {
+    navToggle.innerHTML = '×'; 
+  } else {
+    navToggle.innerHTML = '☰'; 
+  }
+});
+
+
+document.querySelectorAll('.navbar-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (navLinks.classList.contains('active')) {
+      navLinks.classList.remove('active');
+      navToggle.innerHTML = '☰';
+    }
+  });
+});
+
+  function copyAddress(btn) {
+    const address = "0x37d6080ca82E42Db3cF94A6fD07416cDd419A4A4";
+    navigator.clipboard.writeText(address).then(() => {
+      const originalText = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = btn.getAttribute("data-label");
+      }, 2000);
+    });
+  }
+
+  
+const whatSection = document.querySelector('.what-section');
+const whatContent = document.querySelector('.what-content');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      whatContent.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.5
+});
+
+observer.observe(whatSection);
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const roadmapSection = document.querySelector('.roadmap-section');
+  const voyages = document.querySelectorAll('.voyage');
+
+  function checkIfInView() {
+    const rect = roadmapSection.getBoundingClientRect();
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    if (rect.top <= windowHeight && rect.bottom >= 0) {
+      
+      voyages.forEach(v => v.classList.add('animate-drop'));
+    } else {
+   
+      voyages.forEach(v => v.classList.remove('animate-drop'));
+    }
+  }
+
+  window.addEventListener('scroll', checkIfInView);
+  window.addEventListener('resize', checkIfInView);
+
+  checkIfInView();
+});
+
+  AOS.init({
+    once: false, 
+    duration: 1000, 
+    easing: 'ease-in-out',
+  });
+
+  const carouselTrack = document.getElementById('carouselTrack');
+  const images = document.querySelectorAll('.carousel-image');
+
+  images.forEach(img => {
+    img.addEventListener('mouseenter', () => {
+      carouselTrack.style.animationPlayState = 'paused';
+      // or slow down by increasing duration:
+      // carouselTrack.style.animationDuration = '80s';
+    });
+
+    img.addEventListener('mouseleave', () => {
+      carouselTrack.style.animationPlayState = 'running';
+      // reset duration if changed:
+      // carouselTrack.style.animationDuration = '40s';
+    });
+  });
+
+
+
+  
+
+
+</script>
+
+
+
+
+
+ 
+
+
+
+</body></html>
